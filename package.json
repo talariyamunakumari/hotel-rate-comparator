@@ -1,0 +1,14 @@
+{
+  "name": "hotel-rate-comparator",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install",
+    "temporal": "temporal server start-dev",
+    "backend": "npm --prefix backend run server",
+    "worker": "npm --prefix backend run worker",
+    "frontend": "npm --prefix frontend run dev",
+    "dev": "concurrently -n api,worker,web -c blue,magenta,green \"npm:backend\" \"npm:worker\" \"npm:frontend\"",
+    "test": "npm --prefix backend test"
+  },
+  "devDependencies": { "concurrently": "^8.2.2" }
+}
